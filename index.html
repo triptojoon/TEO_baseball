@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>9회말 역전 찬스</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>9회말 역전 찬스</h1>
+    <dl class="board">
+      <div><dt>점수</dt><dd><span id="score">0</span><small> / 2</small></dd></div>
+      <div><dt>아웃</dt><dd id="outs" class="lamps" role="img" aria-label="아웃 0개"><i></i><i></i><i></i></dd></div>
+    </dl>
+  </header>
+
+  <div class="play">
+    <svg id="field" viewBox="0 45 400 285" role="img" aria-label="야구장">
+      <path d="M200 322 L10 132 A270 270 0 0 1 390 132 Z" fill="#2f8f4e"/>
+      <path d="M200 322 L75 197 A177 177 0 0 1 325 197 Z" fill="#c58a54"/>
+      <path d="M200 300 L120 220 L200 140 L280 220 Z" fill="#37a25a"/>
+      <path d="M10 132 L200 322 L390 132" fill="none" stroke="#fff" stroke-width="3"/>
+      <circle cx="200" cy="225" r="15" fill="#c58a54"/>
+      <g fill="#fff">
+        <rect id="base1" class="base" x="-11" y="-11" width="22" height="22" transform="translate(290 220) rotate(45)"/>
+        <rect id="base2" class="base" x="-11" y="-11" width="22" height="22" transform="translate(200 130) rotate(45)"/>
+        <rect id="base3" class="base" x="-11" y="-11" width="22" height="22" transform="translate(110 220) rotate(45)"/>
+        <path d="M189 293 h22 v10 l-11 10 l-11 -10 Z"/>
+      </g>
+      <g class="label">
+        <text x="338" y="232">1루</text><text x="236" y="126">2루</text><text x="62" y="232">3루</text>
+      </g>
+      <g id="pitcher" transform="translate(200 214)">
+        <circle r="8" cy="-14" fill="#f3c9a0"/><path d="M-9 -16 a9 9 0 0 1 18 0 z" fill="#b3263a"/>
+        <rect x="-8" y="-6" width="16" height="19" rx="5" fill="#b3263a"/>
+      </g>
+      <g id="runners"></g>
+      <circle id="ball" r="5" fill="#fff" stroke="#b3263a" stroke-width="1.5" visibility="hidden"/>
+    </svg>
+
+    <section class="side">
+      <div id="log" role="log" aria-live="polite"></div>
+      <div id="choice"></div>
+    </section>
+  </div>
+</main>
+<script src="game.js"></script>
+</body>
+</html>
