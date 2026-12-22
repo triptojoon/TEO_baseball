@@ -213,12 +213,15 @@ class AdvancedBaseball {
   }
 }
 
-let game;
+let game, winStreak = 0;
 (async () => {
   for (;;) {
     $('log').innerHTML = '';
     game = new AdvancedBaseball();
     const won = await game.playBall();
-    await ask(won ? '승리!' : '패배', [['다시 하기', '9회말 1, 2루 찬스부터 다시 시작']]);
+    winStreak = won ? winStreak + 1 : 0;
+    // Teo Games 홈페이지 랭킹용: 연속 역전승
+    if (won) dispatchEvent(new CustomEvent('teogames:score', { detail: { board: 'streak', value: winStreak } }));
+    await ask(won ? (winStreak > 1 ? `승리! ${winStreak}연승 중` : '승리!') : '패배', [['다시 하기', '9회말 1, 2루 찬스부터 다시 시작']]);
   }
 })();
